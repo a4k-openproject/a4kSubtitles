@@ -266,7 +266,8 @@ def __prepare_results(core, meta, results):
         name_diff_ignore = media_exts + quality + codec + audio + color
         name_diff_ignore += ["multi", 'multiple', 'sub', 'subs', 'subtitle']
 
-        if x.isdigit():
+        # isdigit() also accepts superscript and circled digits, which int() rejects
+        if core.re.match(r'\d+$', x):
             x = str(int(x)).zfill(3)
         elif x.lower() in name_diff_ignore:
             x = ''
@@ -333,9 +334,17 @@ def __prepare_results(core, meta, results):
             x['service'],
         )
 
-    results = sorted(results, key=sorter)
+    def safe_sorter(x):
+        # one broken result goes last instead of losing all of them
+        try:
+            return sorter(x)
+        except Exception:
+            # same shape as sorter's key; the second item is past every real language index
+            return (True, len(meta.languages), True, float('inf'), 0, 0, 0, 0, 0, 0, 0, 0.0, 0, True, '')
+
+    results = sorted(results, key=safe_sorter)
     results = __apply_limit(core, results, meta)
-    results = sorted(results, key=sorter)
+    results = sorted(results, key=safe_sorter)
 
     return results
 
