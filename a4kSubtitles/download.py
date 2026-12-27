@@ -73,7 +73,7 @@ def __extract_zip(core, archivepath, filename, episodeid):
         # Add the subtitle file extension.
         subfilename_and_ext = subfile.rsplit(".", 1)
         if len(subfilename_and_ext) > 1:
-            # A name that already ends in a subtitle extension (podnadpisi sends name.srt) takes the member's instead.
+            # A name that already ends in a subtitle extension takes the member's instead.
             (name, ext) = core.os.path.splitext(filename)
             if ext.lower() in subtitles_exts_all:
                 filename = name

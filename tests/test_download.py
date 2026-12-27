@@ -83,8 +83,8 @@ def test_download_refuses_zip_without_subtitle(download):
         download('subdl', {'filename': __name}, __zip('readme.txt', b'not a subtitle'))
 
 @pytest.mark.parametrize('service_name, filename, member, expected', [
-    ('podnadpisi', __name + '.srt', 'a.srt', __name + '.eng.srt'),
-    ('podnadpisi', __name + '.srt', 'a.ass', __name + '.eng.ass'),
+    ('subdl', __name + '.srt', 'a.srt', __name + '.eng.srt'),
+    ('subdl', __name + '.srt', 'a.ass', __name + '.eng.ass'),
     ('subdl', __name, 'a.srt', __name + '.eng.srt'),
     ('subdl', __name, 'a.ass', __name + '.eng.ass'),
 ])

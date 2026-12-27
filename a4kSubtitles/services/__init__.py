@@ -9,7 +9,6 @@ __display_names = {
     'bsplayer': 'BSPlayer',
     'opensubtitles': 'OpenSubtitles',
     'opensubtitles_quick': 'OpenSubtitles',
-    'podnadpisi': 'Podnadpisi',
     'subdl': 'SubDL',
     'subsource': 'SubSource'
 }

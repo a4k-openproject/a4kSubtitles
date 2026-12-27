@@ -132,7 +132,6 @@ def __search(a4ksubtitles_api, settings={}, video_meta={}, languages='English'):
         'opensubtitles.username': '',
         'opensubtitles.password': '',
         'bsplayer.enabled': 'false',
-        'podnadpisi.enabled': 'false',
         'subdl.enabled': 'false',
         'addic7ed.enabled': 'false',
         'subsource.enabled': 'false',
@@ -224,7 +223,7 @@ def test_tvshow_year_scraping_with_episode_imdb_id():
 
     get_meta_spy = utils.spy_fn(a4ksubtitles_api.core.video, 'get_meta', return_result=False)
 
-    try: __search_tvshow(a4ksubtitles_api, {'podnadpisi.enabled': 'true'})
+    try: __search_tvshow(a4ksubtitles_api, {'addic7ed.enabled': 'true'})
     except: pass
 
     get_meta_spy.restore()
@@ -236,7 +235,7 @@ def test_tvshow_year_scraping_with_episode_imdb_id_alt_title():
 
     get_meta_spy = utils.spy_fn(a4ksubtitles_api.core.video, 'get_meta', return_result=False)
 
-    try: __search_tvshow_alt_title(a4ksubtitles_api, {'podnadpisi.enabled': 'true'})
+    try: __search_tvshow_alt_title(a4ksubtitles_api, {'addic7ed.enabled': 'true'})
     except: pass
 
     get_meta_spy.restore()
@@ -248,7 +247,7 @@ def test_tvshow_year_scraping_with_show_imdb_id():
 
     get_meta_spy = utils.spy_fn(a4ksubtitles_api.core.video, 'get_meta', return_result=False)
 
-    try: __search_tvshow_with_show_imdb_id(a4ksubtitles_api, {'podnadpisi.enabled': 'true'})
+    try: __search_tvshow_with_show_imdb_id(a4ksubtitles_api, {'addic7ed.enabled': 'true'})
     except: pass
 
     get_meta_spy.restore()
@@ -260,7 +259,7 @@ def test_tvshow_year_scraping_with_show_imdb_id_alt_title():
 
     get_meta_spy = utils.spy_fn(a4ksubtitles_api.core.video, 'get_meta', return_result=False)
 
-    try: __search_tvshow_with_show_imdb_id_alt_title(a4ksubtitles_api, {'podnadpisi.enabled': 'true'})
+    try: __search_tvshow_with_show_imdb_id_alt_title(a4ksubtitles_api, {'addic7ed.enabled': 'true'})
     except: pass
 
     get_meta_spy.restore()
@@ -272,7 +271,7 @@ def test_tvshow_year_scraping_with_show_imdb_id_missing_year():
 
     get_meta_spy = utils.spy_fn(a4ksubtitles_api.core.video, 'get_meta', return_result=False)
 
-    try: __search_tvshow_with_show_imdb_id_missing_year(a4ksubtitles_api, {'podnadpisi.enabled': 'true'})
+    try: __search_tvshow_with_show_imdb_id_missing_year(a4ksubtitles_api, {'addic7ed.enabled': 'true'})
     except: pass
 
     get_meta_spy.restore()
@@ -570,89 +569,6 @@ def test_bsplayer_tvshow():
     filepath = a4ksubtitles_api.download(params, search.settings)
 
     assert filepath != ''
-
-def test_podnadpisi():
-    a4ksubtitles_api = api.A4kSubtitlesApi({'kodi': True})
-    __remove_all_cache(a4ksubtitles_api)
-
-    # search
-    settings = {
-        'podnadpisi.enabled': 'true',
-    }
-    search = __search_movie(a4ksubtitles_api, settings)
-
-    # podnadpisi may rate limit on CI, skip if no results
-    if len(search.results) == 0:
-        if os.getenv('CI', None) is not None:
-            pytest.skip('podnadpisi rate limited on CI')
-        else:
-            raise AssertionError('Expected results from podnadpisi')
-
-    # download
-    item = search.results[0]
-
-    params = {
-        'action': 'download',
-        'service_name': 'podnadpisi',
-        'action_args': item['action_args']
-    }
-
-    filepath = a4ksubtitles_api.download(params, search.settings)
-
-    assert filepath != ''
-
-def test_podnadpisi_tvshow():
-    a4ksubtitles_api = api.A4kSubtitlesApi({'kodi': True})
-    __remove_all_cache(a4ksubtitles_api)
-
-    # search
-    settings = {
-        'podnadpisi.enabled': 'true',
-    }
-    search = __search_tvshow(a4ksubtitles_api, settings)
-
-    # podnadpisi may rate limit on CI, skip if no results
-    if len(search.results) == 0:
-        if os.getenv('CI', None) is not None:
-            pytest.skip('podnadpisi rate limited on CI')
-        else:
-            raise AssertionError('Expected results from podnadpisi')
-
-    # download
-    item = search.results[0]
-
-    params = {
-        'action': 'download',
-        'service_name': 'podnadpisi',
-        'action_args': item['action_args']
-    }
-
-    filepath = a4ksubtitles_api.download(params, search.settings)
-
-    assert filepath != ''
-
-def test_podnadpisi_tvshow_missing_imdb_id_but_in_url_with_show_id_and_meta_for_ep_and_season_with_paging():
-    a4ksubtitles_api = api.A4kSubtitlesApi({'kodi': True})
-    __remove_all_cache(a4ksubtitles_api)
-
-    # search
-    settings = {
-        'podnadpisi.enabled': 'true',
-    }
-    video_meta = {
-        'imdb_id': '',
-        'season': '',
-        'episode': '',
-        'url': 'https://example.com/example.mkv?imdb_id=tt0239195&season=20&episode=2'
-    }
-    search = __search_tvshow(a4ksubtitles_api, settings, video_meta)
-
-    # podnadpisi may rate limit on CI, skip if no results
-    if len(search.results) == 0:
-        if os.getenv('CI', None) is not None:
-            pytest.skip('podnadpisi rate limited on CI')
-        else:
-            raise AssertionError('Expected results from podnadpisi')
 
 def test_subdl():
     a4ksubtitles_api = api.A4kSubtitlesApi({'kodi': True})

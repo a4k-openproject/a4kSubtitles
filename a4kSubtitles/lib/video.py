@@ -411,10 +411,7 @@ def get_meta(core):
     meta.is_tvshow = meta.tvshow != ''
     meta.is_movie = not meta.is_tvshow
 
-    tvshow_year_requiring_service_enabled = (
-        get_bool_setting('podnadpisi', 'enabled') or
-        get_bool_setting('addic7ed', 'enabled')
-    )
+    tvshow_year_requiring_service_enabled = get_bool_setting('addic7ed', 'enabled')
 
     if meta.is_tvshow and meta.imdb_id != '' and meta.tvshow_year == '' and tvshow_year_requiring_service_enabled:
         tvshow_years_cache = cache.get_tvshow_years_cache()

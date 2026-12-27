@@ -77,10 +77,6 @@ msgctxt "#33202"
 msgid "BSPlayer"
 msgstr ""
 
-msgctxt "#33203"
-msgid "Podnadpisi"
-msgstr ""
-
 msgctxt "#33205"
 msgid "SubDL"
 msgstr ""
