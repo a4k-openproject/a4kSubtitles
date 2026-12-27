@@ -1,3 +1,7 @@
+* [v3.26.2](https://github.com/newt-sc/a4kSubtitles/releases/tag/service.subtitles.a4ksubtitles%2Fservice.subtitles.a4ksubtitles-3.26.2):
+  * Fix all subtitle results being lost when the video or one subtitle has a character like a superscript 2 in its name.
+  * Fix IMDb lookups being blocked, which left the show year and IMDb id empty.
+
 * [v3.26.1](https://github.com/newt-sc/a4kSubtitles/releases/tag/service.subtitles.a4ksubtitles%2Fservice.subtitles.a4ksubtitles-3.26.1):
   * Auto-load: set the subtitle only once the video is actually playing (not while it buffers, and after a resume once playback moves), which avoids a black picture on some Android boxes.
   * Auto-load: one IMDb lookup when a quick search falls back to a full one.
