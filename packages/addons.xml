@@ -4,7 +4,7 @@
 <addons>
 <addon id="service.subtitles.a4ksubtitles"
        name="a4kSubtitles"
-       version="3.26.2"
+       version="3.26.3"
        provider-name="Unknown">
     <requires>
       <import addon="script.module.requests"/>
@@ -29,6 +29,9 @@
             <screenshot>screenshot-03.png</screenshot>
         </assets>
     <news>
+[v3.26.3]:
+  * Remove Podnadpisi: the site has been offline since March 2026.
+
 [v3.26.2]:
   * Fix all subtitle results being lost when the video or one subtitle has a character like a superscript 2 in its name.
   * Fix IMDb lookups being blocked, which left the show year and IMDb id empty.

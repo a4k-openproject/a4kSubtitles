@@ -1,3 +1,6 @@
+* [v3.26.3](https://github.com/newt-sc/a4kSubtitles/releases/tag/service.subtitles.a4ksubtitles%2Fservice.subtitles.a4ksubtitles-3.26.3):
+  * Remove Podnadpisi: the site has been offline since March 2026.
+
 * [v3.26.2](https://github.com/newt-sc/a4kSubtitles/releases/tag/service.subtitles.a4ksubtitles%2Fservice.subtitles.a4ksubtitles-3.26.2):
   * Fix all subtitle results being lost when the video or one subtitle has a character like a superscript 2 in its name.
   * Fix IMDb lookups being blocked, which left the show year and IMDb id empty.
